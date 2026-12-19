@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syllabus Tracker — IIIT Bhopal (Sem 2)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configure Tailwind to use class-based dark mode and Inter font -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 font-sans antialiased">
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- Header Section -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Syllabus Tracker — IIIT Bhopal <span class="text-indigo-600 dark:text-indigo-400">(Sem 2)</span>
+          </h1>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">
+            2025–26
+          </span>
+        </div>
+        <p class="mt-1.5 text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          B.Tech CSE (Cyber Physical Systems) • Dependency-Ordered Study Chunks
+        </p>
+      </div>
+
+      <!-- Theme Toggle Button -->
+      <div class="flex items-center gap-2 self-start md:self-center">
+        <button
+          id="openBacklogsBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-amber-50 hover:bg-amber-100 dark:bg-amber-500/10 dark:hover:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30 shadow-sm transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+          <span>Backlogs (<span id="backlogCountBadge">0</span>)</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm transition-colors"
+          aria-label="Toggle dark and light mode"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <span id="themeLabel">Light Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Overview Stats Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 mt-6" aria-label="Progress Overview">
+      <!-- Overall Progress Card -->
+      <div class="lg:col-span-1 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Overall Progress</span>
+          <span id="overallPct" class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400">0%</span>
+        </div>
+        <div class="mt-3 w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="overallBar" class="h-full bg-indigo-600 dark:bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400">
+          <span id="overallCount" class="font-semibold text-slate-900 dark:text-white">0 / 25</span> chunks completed
+        </p>
+      </div>
+
+      <!-- Primary (High-Focus) Progress Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-rose-200/80 dark:border-rose-500/25 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-rose-700 dark:text-rose-400">Primary • High-Focus</span>
+          </div>
+          <span id="primaryPct" class="text-xl font-extrabold text-rose-600 dark:text-rose-400">0%</span>
+        </div>
+        <div class="mt-3 w-full h-3 bg-rose-50 dark:bg-rose-950/50 rounded-full overflow-hidden">
+          <div id="primaryBar" class="h-full bg-rose-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400">
+          <span id="primaryCount" class="font-semibold text-slate-900 dark:text-white">0 / 16</span> chunks completed
+        </p>
+      </div>
+
+      <!-- Secondary (Light-Focus) Progress Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-emerald-500/25 p-5 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Secondary • Light-Focus</span>
+          </div>
+          <span id="secondaryPct" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0%</span>
+        </div>
+        <div class="mt-3 w-full h-3 bg-emerald-50 dark:bg-emerald-950/50 rounded-full overflow-hidden">
+          <div id="secondaryBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400">
+          <span id="secondaryCount" class="font-semibold text-slate-900 dark:text-white">0 / 9</span> chunks completed
+        </p>
+      </div>
+    </section>
+
+    <!-- Controls Toolbar: Filters + Actions -->
+    <section class="mt-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm">
+      <!-- Filter Tabs -->
+      <div id="filterTabs" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter syllabus chunks">
+        <button data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-colors">All</button>
+        <button data-filter="primary" class="filter-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-colors">Primary</button>
+        <button data-filter="secondary" class="filter-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-colors">Secondary</button>
+        <button data-filter="pending" class="filter-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-colors">Pending</button>
+        <button data-filter="completed" class="filter-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-colors">Completed</button>
+        <button data-filter="backlogs" class="filter-btn px-3.5 py-2 rounded-xl text-sm font-medium transition-colors">Backlogs</button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="exportBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Export JSON
+        </button>
+
+        <label
+          for="importInput"
+          class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          Import JSON
+          <input id="importInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+
+        <button
+          id="resetBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <main id="coursesGrid" class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6"></main>
+
+    <!-- Semester 1 Backlogs Section -->
+    <section id="backlogsSection" class="hidden mt-10">
+      <div class="flex items-center justify-between gap-3 mb-4 pb-2 border-b border-amber-200/80 dark:border-amber-500/30">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Semester 1 Backlogs</h2>
+        </div>
+        <button
+          id="manageBacklogsInlineBtn"
+          type="button"
+          class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+        >
+          Manage Backlogs
+        </button>
+      </div>
+      <div id="backlogsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6"></div>
+    </section>
+
+    <!-- Empty Filter State -->
+    <div id="emptyState" class="hidden mt-8 text-center py-12 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700">
+      <p class="text-base font-semibold text-slate-800 dark:text-slate-200">No chunks match this filter.</p>
+      <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Try switching back to "All" or another category.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p>Saved automatically in your browser via <code class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">localStorage</code>.</p>
+      <p>Click any chunk card to toggle completion • Click the info arrow to expand/collapse topics</p>
+    </footer>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No native alert/confirm) -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">Reset all progress?</h2>
+      <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+        This will uncheck all 25 syllabus chunks across your 5 Semester 2 courses. Consider exporting a JSON backup first if you want to save your current progress.
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button
+          id="cancelResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors"
+        >
+          Cancel
+        </button>
+        <button
+          id="confirmResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition-colors"
+        >
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Sem 1 Backlogs Modal -->
+  <div id="backlogsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Manage Sem 1 Backlogs</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Select any Semester 1 subjects you need to clear alongside Semester 2.
+          </p>
+        </div>
+        <button
+          id="closeBacklogsBtn"
+          type="button"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          aria-label="Close modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="backlogOptionsList" class="mt-4 space-y-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+
+      <div class="mt-6 flex items-center justify-end">
+        <button
+          id="doneBacklogsBtn"
+          type="button"
+          class="px-5 py-2 rounded-xl text-sm font-semibold bg-amber-500 hover:bg-amber-600 text-white transition-colors"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-lg transition-all"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    /**
+     * Storage keys for persisting syllabus check states, selected backlogs, and theme preference.
+     */
+    const STORAGE_KEY = 'iiitb_sem2_syllabus_v2';
+    const LEGACY_STORAGE_KEY = 'iiitb_sem2_syllabus_v1';
+
+    /**
+     * Pre-loaded IIIT Bhopal Semester 2 CSE (Cyber Physical Systems) syllabus data.
+     * Each course contains 5 dependency-ordered study chunks.
+     */
+    const SYLLABUS_DATA = [
+      {
+        code: 'CSE(CPS)-2004',
+        subject: 'Data Structures & Algorithms',
+        chunks: [
+          {
+            id: 'dsa-1',
+            title: 'Foundations & Memory',
+            priority: 'secondary',
+            topics: 'Complexity (Big-O, Ω, Θ), recursion, pointers & dynamic memory',
+          },
+          {
+            id: 'dsa-2',
+            title: 'Linear Structures',
+            priority: 'primary',
+            topics: 'Arrays, singly/doubly/circular linked lists, stacks & queues',
+          },
+          {
+            id: 'dsa-3',
+            title: 'Searching, Sorting & Hashing',
+            priority: 'primary',
+            topics: 'Binary search, merge/quick/heap/radix sort, hash functions & collisions',
+          },
+          {
+            id: 'dsa-4',
+            title: 'Trees',
+            priority: 'primary',
+            topics: 'Binary trees, traversals, BST, AVL rotations, B-trees & heaps',
+          },
+          {
+            id: 'dsa-5',
+            title: 'Graphs',
+            priority: 'primary',
+            topics: 'Adj list/matrix, BFS, DFS, MST (Kruskal/Prim), Dijkstra',
+          },
+        ],
+      },
+      {
+        code: 'CSE(CPS)-2002',
+        subject: 'Discrete Structure',
+        chunks: [
+          {
+            id: 'ds-1',
+            title: 'Logic & Proofs',
+            priority: 'primary',
+            topics: 'Propositional & predicate logic, quantifiers, inference, induction',
+          },
+          {
+            id: 'ds-2',
+            title: 'Sets, Relations & Functions',
+            priority: 'secondary',
+            topics: 'Set ops, equivalence relations, partial orders (Hasse), bijections',
+          },
+          {
+            id: 'ds-3',
+            title: 'Counting & Recurrences',
+            priority: 'primary',
+            topics: 'Pigeonhole, P&C, recurrence relations & generating functions',
+          },
+          {
+            id: 'ds-4',
+            title: 'Algebraic Structures & Boolean Algebra',
+            priority: 'secondary',
+            topics: 'Groups, rings, fields, lattices, Boolean algebra basics',
+          },
+          {
+            id: 'ds-5',
+            title: 'Graph Theory',
+            priority: 'primary',
+            topics: 'Isomorphism, Euler/Hamilton paths, planar graphs, coloring, trees',
+          },
+        ],
+      },
+      {
+        code: 'CSE(CPS)-2003',
+        subject: 'Digital Logic & Design',
+        chunks: [
+          {
+            id: 'dld-1',
+            title: 'Number Systems & Codes',
+            priority: 'secondary',
+            topics: 'Binary/octal/hex, complements, BCD, Gray code, Hamming',
+          },
+          {
+            id: 'dld-2',
+            title: 'Boolean Minimization & K-Maps',
+            priority: 'primary',
+            topics: "Logic gates, De Morgan's, SOP/POS, K-Maps (3/4/5 var), Quine-McCluskey",
+          },
+          {
+            id: 'dld-3',
+            title: 'Combinational Circuits',
+            priority: 'primary',
+            topics: 'Adders/subtractors, MUX/DEMUX, encoders, decoders, comparators',
+          },
+          {
+            id: 'dld-4',
+            title: 'Sequential Circuits & FSM',
+            priority: 'primary',
+            topics: 'Latches, flip-flops (SR/JK/D/T), counters, shift registers, state diagrams',
+          },
+          {
+            id: 'dld-5',
+            title: 'Logic Families & Memory',
+            priority: 'secondary',
+            topics: 'TTL/CMOS, fan-in/out, propagation delay, ROM/PLA/PAL',
+          },
+        ],
+      },
+      {
+        code: 'CSE(CPS)-2001',
+        subject: 'Engineering Mathematics - II',
+        chunks: [
+          {
+            id: 'em2-1',
+            title: 'Ordinary Differential Equations',
+            priority: 'primary',
+            topics: 'First & higher-order linear ODEs, Cauchy-Euler, variation of parameters',
+          },
+          {
+            id: 'em2-2',
+            title: 'Series Solutions & Special Functions',
+            priority: 'primary',
+            topics: 'Power series method, Frobenius, Legendre/Bessel basics',
+          },
+          {
+            id: 'em2-3',
+            title: 'Laplace & Inverse Laplace',
+            priority: 'primary',
+            topics: 'Standard transforms, shifting, unit step/Dirac delta, solving ODEs',
+          },
+          {
+            id: 'em2-4',
+            title: 'Vector Calculus',
+            priority: 'primary',
+            topics: "Gradient, divergence, curl, line/surface/volume integrals, Green's/Stokes'/Gauss's",
+          },
+          {
+            id: 'em2-5',
+            title: 'Fourier Series / Complex Intro',
+            priority: 'secondary',
+            topics: 'Periodic functions, half-range expansions, Cauchy-Riemann',
+          },
+        ],
+      },
+      {
+        code: 'CSE(CPS)-2005',
+        subject: 'Object-Oriented Programming',
+        chunks: [
+          {
+            id: 'oop-1',
+            title: 'OOP Basics & Syntax',
+            priority: 'secondary',
+            topics: 'Classes, objects, constructors, this, access modifiers, static',
+          },
+          {
+            id: 'oop-2',
+            title: 'Core Four Pillars',
+            priority: 'primary',
+            topics: 'Encapsulation, Inheritance, Polymorphism, Abstraction',
+          },
+          {
+            id: 'oop-3',
+            title: 'Interfaces, Packages & Exceptions',
+            priority: 'secondary',
+            topics: 'Abstract vs interface, packages, try-catch-finally, custom exceptions',
+          },
+          {
+            id: 'oop-4',
+            title: 'Generics, Collections & I/O',
+            priority: 'primary',
+            topics: 'Templates/generics, lists/maps/sets, file handling & streams',
+          },
+          {
+            id: 'oop-5',
+            title: 'Multithreading / GUI Basics',
+            priority: 'secondary',
+            topics: 'Thread lifecycle, synchronization, event handling',
+          },
+        ],
+      },
+    ];
+
+    /**
+     * Available Semester 1 CSE (CPS) subjects that students can add as backlogs.
+     */
+    const SEM1_BACKLOGS_DATA = [
+      {
+        code: 'FOCP',
+        subject: 'Fundamentals of Computer Programming (C)',
+        isBacklog: true,
+        chunks: [
+          {
+            id: 'focp-1',
+            title: 'Pointers, Arrays & Strings',
+            priority: 'primary',
+            topics: '1D/2D arrays, pointer arithmetic, string handling functions',
+          },
+          {
+            id: 'focp-2',
+            title: 'Functions & Recursion',
+            priority: 'primary',
+            topics: 'Call by value/reference, storage classes, recursive functions',
+          },
+          {
+            id: 'focp-3',
+            title: 'Structures, Files & DMA',
+            priority: 'primary',
+            topics: 'Structs, unions, file I/O (fopen/fread/fwrite), malloc/calloc/free',
+          },
+          {
+            id: 'focp-4',
+            title: 'Control Flow & Loops',
+            priority: 'secondary',
+            topics: 'if-else, switch-case, for/while/do-while, break & continue',
+          },
+          {
+            id: 'focp-5',
+            title: 'Basics & Operators',
+            priority: 'secondary',
+            topics: 'Data types, operators, precedence, input/output (printf/scanf)',
+          },
+        ],
+      },
+      {
+        code: 'CSE-1004',
+        subject: 'Fundamentals of Electrical & Electronics (FOEE)',
+        isBacklog: true,
+        chunks: [
+          {
+            id: 'foee-1',
+            title: 'D.C. Circuits',
+            priority: 'primary',
+            topics: "Ohm's law, KCL/KVL, nodal/mesh analysis, Thevenin/Norton/Superposition",
+          },
+          {
+            id: 'foee-2',
+            title: 'A.C. Circuits',
+            priority: 'primary',
+            topics: 'Phasors, RLC series/parallel, resonance, power factor & 3-phase intro',
+          },
+          {
+            id: 'foee-3',
+            title: 'Transformers',
+            priority: 'primary',
+            topics: 'Ideal & practical transformer, EMF equation, equivalent circuit, efficiency',
+          },
+          {
+            id: 'foee-4',
+            title: 'Semiconductor Devices & Applications',
+            priority: 'secondary',
+            topics: 'PN junction diode, rectifiers, Zener, BJT basics & CE configuration',
+          },
+          {
+            id: 'foee-5',
+            title: 'Introduction to Digital Logic',
+            priority: 'secondary',
+            topics: 'Number systems, logic gates, Boolean laws, basic combinational intro',
+          },
+        ],
+      },
+      {
+        code: 'EM-I',
+        subject: 'Engineering Mathematics - I',
+        isBacklog: true,
+        chunks: [
+          {
+            id: 'em1-1',
+            title: 'Matrices & Linear Algebra',
+            priority: 'primary',
+            topics: 'Rank, eigenvalues/eigenvectors, Cayley-Hamilton, linear systems',
+          },
+          {
+            id: 'em1-2',
+            title: 'Differential Calculus',
+            priority: 'primary',
+            topics: "Rolle's, Lagrange's MVT, Taylor/Maclaurin series, curvature",
+          },
+          {
+            id: 'em1-3',
+            title: 'Integral Calculus',
+            priority: 'primary',
+            topics: 'Definite integrals, Beta & Gamma functions, improper integrals',
+          },
+          {
+            id: 'em1-4',
+            title: 'Partial Differentiation',
+            priority: 'primary',
+            topics: "Euler's theorem, Jacobians, maxima/minima of two variables",
+          },
+          {
+            id: 'em1-5',
+            title: 'Multiple Integrals',
+            priority: 'primary',
+            topics: 'Double & triple integrals, change of order, area & volume',
+          },
+        ],
+      },
+      {
+        code: 'EPhy',
+        subject: 'Engineering Physics',
+        isBacklog: true,
+        chunks: [
+          {
+            id: 'ephy-1',
+            title: 'Optics & Interference',
+            priority: 'primary',
+            topics: "Thin films, Newton's rings, diffraction grating, polarization",
+          },
+          {
+            id: 'ephy-2',
+            title: 'Quantum Mechanics',
+            priority: 'primary',
+            topics: "de Broglie waves, Heisenberg uncertainty, Schrödinger equation, particle in a box",
+          },
+          {
+            id: 'ephy-3',
+            title: 'Lasers & Fiber Optics',
+            priority: 'secondary',
+            topics: 'Stimulated emission, Ruby/He-Ne laser, NA & acceptance angle',
+          },
+          {
+            id: 'ephy-4',
+            title: 'Electromagnetism',
+            priority: 'primary',
+            topics: "Maxwell's equations, wave equation, Poynting vector",
+          },
+          {
+            id: 'ephy-5',
+            title: 'Solid State / Semiconductors',
+            priority: 'secondary',
+            topics: 'Band theory, Fermi level, intrinsic/extrinsic semiconductors, Hall effect',
+          },
+        ],
+      },
+      {
+        code: 'P-COMM',
+        subject: 'Professional Communication',
+        isBacklog: true,
+        chunks: [
+          {
+            id: 'pcomm-1',
+            title: 'Technical Writing & Reports',
+            priority: 'secondary',
+            topics: 'Report structure, emails, memos, resumes & cover letters',
+          },
+          {
+            id: 'pcomm-2',
+            title: 'Communication Models & Barriers',
+            priority: 'secondary',
+            topics: 'Process of communication, verbal/non-verbal, overcoming barriers',
+          },
+          {
+            id: 'pcomm-3',
+            title: 'Grammar & Vocabulary',
+            priority: 'secondary',
+            topics: 'Tenses, subject-verb agreement, active/passive, technical vocabulary',
+          },
+          {
+            id: 'pcomm-4',
+            title: 'Presentation & Interview Skills',
+            priority: 'secondary',
+            topics: 'Public speaking, group discussions, body language, interview prep',
+          },
+        ],
+      },
+    ];
+
+    /**
+     * Application state.
+     */
+    let state = {
+      completed: {}, // { [chunkId]: true }
+      backlogs: [], // ['FOCP', 'CSE-1004', ...]
+      theme: 'dark', // 'dark' | 'light'
+      filter: 'all', // 'all' | 'primary' | 'secondary' | 'pending' | 'completed' | 'backlogs'
+      expandedTopics: {}, // { [chunkId]: boolean }
+    };
+
+    let toastTimer = null;
+
+    /**
+     * Return active Sem 1 backlog course objects.
+     */
+    function getActiveBacklogCourses() {
+      return SEM1_BACKLOGS_DATA.filter((course) => state.backlogs.includes(course.code));
+    }
+
+    /**
+     * Load state safely from localStorage (with v1 fallback migration).
+     */
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        }
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.completed = parsed.completed && typeof parsed.completed === 'object' ? parsed.completed : {};
+            state.backlogs = Array.isArray(parsed.backlogs) ? parsed.backlogs : [];
+            state.theme = parsed.theme === 'light' ? 'light' : 'dark';
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load state from localStorage:', err);
+      }
+      applyTheme(state.theme);
+    }
+
+    /**
+     * Persist state safely to localStorage.
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            completed: state.completed,
+            backlogs: state.backlogs,
+            theme: state.theme,
+            updatedAt: new Date().toISOString(),
+          })
+        );
+      } catch (err) {
+        console.error('Failed to save state to localStorage:', err);
+      }
+    }
+
+    /**
+     * Apply dark or light mode to the document root.
+     */
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      const label = document.getElementById('themeLabel');
+      if (theme === 'dark') {
+        html.classList.add('dark');
+        if (label) label.textContent = 'Light Mode';
+      } else {
+        html.classList.remove('dark');
+        if (label) label.textContent = 'Dark Mode';
+      }
+    }
+
+    /**
+     * Show a brief non-blocking toast notification.
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    /**
+     * Check whether a chunk matches the active filter tab.
+     */
+    function matchesFilter(chunk, isBacklog = false) {
+      const isDone = Boolean(state.completed[chunk.id]);
+      switch (state.filter) {
+        case 'primary':
+          return chunk.priority === 'primary';
+        case 'secondary':
+          return chunk.priority === 'secondary';
+        case 'pending':
+          return !isDone;
+        case 'completed':
+          return isDone;
+        case 'backlogs':
+          return isBacklog;
+        default:
+          return true;
+      }
+    }
+
+    /**
+     * Update filter tab active styling.
+     */
+    function updateFilterButtons() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.filter === state.filter;
+        const isBacklogTab = btn.dataset.filter === 'backlogs';
+        if (isActive) {
+          btn.className = isBacklogTab
+            ? 'filter-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-amber-500 text-white shadow-sm transition-colors'
+            : 'filter-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-colors';
+        } else {
+          btn.className =
+            'filter-btn px-3.5 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+        }
+      });
+    }
+
+    /**
+     * Compute and update overall, Primary, and Secondary progress stats (including active backlogs).
+     */
+    function updateStats() {
+      let total = 0;
+      let done = 0;
+      let primaryTotal = 0;
+      let primaryDone = 0;
+      let secondaryTotal = 0;
+      let secondaryDone = 0;
+
+      const activeCourses = [...SYLLABUS_DATA, ...getActiveBacklogCourses()];
+      activeCourses.forEach((course) => {
+        course.chunks.forEach((chunk) => {
+          const isDone = Boolean(state.completed[chunk.id]);
+          total++;
+          if (isDone) done++;
+
+          if (chunk.priority === 'primary') {
+            primaryTotal++;
+            if (isDone) primaryDone++;
+          } else {
+            secondaryTotal++;
+            if (isDone) secondaryDone++;
+          }
+        });
+      });
+
+      const overallPct = total ? Math.round((done / total) * 100) : 0;
+      const primaryPct = primaryTotal ? Math.round((primaryDone / primaryTotal) * 100) : 0;
+      const secondaryPct = secondaryTotal ? Math.round((secondaryDone / secondaryTotal) * 100) : 0;
+
+      document.getElementById('overallPct').textContent = `${overallPct}%`;
+      document.getElementById('overallBar').style.width = `${overallPct}%`;
+      document.getElementById('overallCount').textContent = `${done} / ${total}`;
+
+      document.getElementById('primaryPct').textContent = `${primaryPct}%`;
+      document.getElementById('primaryBar').style.width = `${primaryPct}%`;
+      document.getElementById('primaryCount').textContent = `${primaryDone} / ${primaryTotal}`;
+
+      document.getElementById('secondaryPct').textContent = `${secondaryPct}%`;
+      document.getElementById('secondaryBar').style.width = `${secondaryPct}%`;
+      document.getElementById('secondaryCount').textContent = `${secondaryDone} / ${secondaryTotal}`;
+
+      document.getElementById('backlogCountBadge').textContent = String(state.backlogs.length);
+    }
+
+    /**
+     * Add or remove a Sem 1 subject from the active backlogs list.
+     */
+    function toggleBacklogSubject(code) {
+      if (state.backlogs.includes(code)) {
+        state.backlogs = state.backlogs.filter((c) => c !== code);
+        showToast(`Removed ${code} from backlogs`);
+      } else {
+        state.backlogs.push(code);
+        showToast(`Added ${code} to backlogs`);
+      }
+      saveState();
+      renderBacklogOptions();
+      render();
+    }
+
+    /**
+     * Render the selectable Sem 1 subjects inside the Manage Backlogs modal.
+     */
+    function renderBacklogOptions() {
+      const list = document.getElementById('backlogOptionsList');
+      if (!list) return;
+      list.innerHTML = '';
+
+      SEM1_BACKLOGS_DATA.forEach((course) => {
+        const isSelected = state.backlogs.includes(course.code);
+        const item = document.createElement('label');
+        item.className = `flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${
+          isSelected
+            ? 'bg-amber-50/70 dark:bg-amber-500/10 border-amber-300 dark:border-amber-500/40'
+            : 'bg-slate-50/60 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:bg-slate-100/80 dark:hover:bg-slate-800/50'
+        }`;
+        item.innerHTML = `
+          <input
+            type="checkbox"
+            class="mt-1 h-4 w-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500"
+            ${isSelected ? 'checked' : ''}
+          />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400">${course.code}</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">${course.chunks.length} chunks</span>
+            </div>
+            <p class="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">${course.subject}</p>
+          </div>
+        `;
+        const checkbox = item.querySelector('input[type="checkbox"]');
+        checkbox.addEventListener('change', () => toggleBacklogSubject(course.code));
+        list.appendChild(item);
+      });
+    }
+
+    /**
+     * Build a course card element (works for both Sem 2 and Sem 1 backlog courses).
+     */
+    function buildCourseCard(course, filteredChunks, isBacklog = false) {
+      const courseDone = course.chunks.filter((c) => state.completed[c.id]).length;
+      const courseTotal = course.chunks.length;
+      const coursePct = Math.round((courseDone / courseTotal) * 100);
+
+      const card = document.createElement('article');
+      card.className = isBacklog
+        ? 'rounded-2xl bg-white dark:bg-slate-900 border border-amber-300/80 dark:border-amber-500/40 border-t-4 border-t-amber-500 shadow-sm overflow-hidden flex flex-col'
+        : 'rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col';
+
+      const headerHtml = `
+        <div class="p-5 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="inline-block text-xs font-bold tracking-wide uppercase ${
+                  isBacklog ? 'text-amber-600 dark:text-amber-400' : 'text-indigo-600 dark:text-indigo-400'
+                }">
+                  ${course.code}
+                </span>
+                ${
+                  isBacklog
+                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
+                        Backlog
+                      </span>`
+                    : ''
+                }
+              </div>
+              <h2 class="mt-0.5 text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                ${course.subject}
+              </h2>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                ${courseDone} / ${courseTotal}
+              </span>
+              ${
+                isBacklog
+                  ? `<button
+                      type="button"
+                      class="remove-backlog-btn px-2 py-1 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/15 transition-colors"
+                      title="Remove backlog"
+                    >
+                      Remove
+                    </button>`
+                  : ''
+              }
+            </div>
+          </div>
+          <div class="mt-3 flex items-center gap-3">
+            <div class="flex-1 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div
+                class="h-full rounded-full transition-all duration-300 ${
+                  coursePct === 100
+                    ? 'bg-emerald-500'
+                    : isBacklog
+                    ? 'bg-amber-500'
+                    : 'bg-indigo-500'
+                }"
+                style="width: ${coursePct}%"
+              ></div>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 w-9 text-right">${coursePct}%</span>
+          </div>
+        </div>
+      `;
+
+      const chunksContainer = document.createElement('div');
+      chunksContainer.className = 'p-4 space-y-2.5 flex-1';
+
+      filteredChunks.forEach((chunk) => {
+        const isDone = Boolean(state.completed[chunk.id]);
+        const isPrimary = chunk.priority === 'primary';
+        const isExpanded = state.expandedTopics[chunk.id] !== false;
+
+        const borderAccent = isPrimary
+          ? 'border-l-4 border-l-rose-500'
+          : 'border-l-4 border-l-emerald-500';
+
+        const badgeClasses = isPrimary
+          ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300 border-rose-200 dark:border-rose-500/30'
+          : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 border-emerald-200 dark:border-emerald-500/30';
+
+        const checkboxClasses = isDone
+          ? isPrimary
+            ? 'bg-rose-500 border-rose-500 text-white'
+            : 'bg-emerald-500 border-emerald-500 text-white'
+          : 'bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-600';
+
+        const chunkEl = document.createElement('div');
+        chunkEl.className = `group rounded-xl border border-slate-200/80 dark:border-slate-800 ${borderAccent} ${
+          isDone
+            ? 'bg-slate-50/80 dark:bg-slate-900/40 opacity-75'
+            : 'bg-slate-50/40 dark:bg-slate-950/40 hover:bg-slate-100/70 dark:hover:bg-slate-800/50'
+        } p-3.5 cursor-pointer transition-all`;
+        chunkEl.setAttribute('role', 'checkbox');
+        chunkEl.setAttribute('aria-checked', String(isDone));
+        chunkEl.tabIndex = 0;
+
+        chunkEl.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="mt-0.5 shrink-0 w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${checkboxClasses}">
+              ${
+                isDone
+                  ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>`
+                  : ''
+              }
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xs font-bold text-slate-400 dark:text-slate-500">${chunk.order}.</span>
+                  <span class="text-sm font-semibold ${
+                    isDone
+                      ? 'line-through text-slate-500 dark:text-slate-400'
+                      : 'text-slate-900 dark:text-slate-100'
+                  } transition-colors">
+                    ${chunk.title}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wide border ${badgeClasses}">
+                    ${isPrimary ? 'Primary' : 'Secondary'}
+                  </span>
+                  <button
+                    type="button"
+                    class="topics-toggle p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition-colors"
+                    title="${isExpanded ? 'Hide topics' : 'Show topics'}"
+                    aria-label="${isExpanded ? 'Hide topics' : 'Show topics'}"
+                  >
+                    <svg class="w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              ${
+                isExpanded
+                  ? `<p class="mt-1.5 text-xs leading-relaxed ${
+                      isDone
+                        ? 'line-through text-slate-400 dark:text-slate-500'
+                        : 'text-slate-600 dark:text-slate-400'
+                    }">
+                      ${chunk.topics}
+                    </p>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+
+        chunkEl.addEventListener('click', () => toggleChunk(chunk.id));
+        chunkEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleChunk(chunk.id);
+          }
+        });
+
+        const toggleBtn = chunkEl.querySelector('.topics-toggle');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', (e) => toggleTopics(e, chunk.id));
+        }
+
+        chunksContainer.appendChild(chunkEl);
+      });
+
+      card.innerHTML = headerHtml;
+      if (isBacklog) {
+        const removeBtn = card.querySelector('.remove-backlog-btn');
+        if (removeBtn) {
+          removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleBacklogSubject(course.code);
+          });
+        }
+      }
+      card.appendChild(chunksContainer);
+      return card;
+    }
+
+    /**
+     * Render all Sem 2 course cards and active Sem 1 backlog cards.
+     */
+    function render() {
+      updateFilterButtons();
+      updateStats();
+
+      const grid = document.getElementById('coursesGrid');
+      const backlogsSection = document.getElementById('backlogsSection');
+      const backlogsGrid = document.getElementById('backlogsGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      grid.innerHTML = '';
+      backlogsGrid.innerHTML = '';
+
+      let visibleSem2 = 0;
+      let visibleBacklogs = 0;
+
+      SYLLABUS_DATA.forEach((course) => {
+        const filteredChunks = course.chunks
+          .map((chunk, index) => ({ ...chunk, order: index + 1 }))
+          .filter((chunk) => matchesFilter(chunk, false));
+
+        if (filteredChunks.length === 0) return;
+        visibleSem2++;
+        grid.appendChild(buildCourseCard(course, filteredChunks, false));
+      });
+
+      getActiveBacklogCourses().forEach((course) => {
+        const filteredChunks = course.chunks
+          .map((chunk, index) => ({ ...chunk, order: index + 1 }))
+          .filter((chunk) => matchesFilter(chunk, true));
+
+        if (filteredChunks.length === 0) return;
+        visibleBacklogs++;
+        backlogsGrid.appendChild(buildCourseCard(course, filteredChunks, true));
+      });
+
+      grid.classList.toggle('hidden', visibleSem2 === 0);
+      backlogsSection.classList.toggle('hidden', visibleBacklogs === 0);
+      emptyState.classList.toggle('hidden', visibleSem2 + visibleBacklogs > 0);
+    }
+
+    /**
+     * Wire up all event listeners.
+     */
+    function initEvents() {
+      // Backlogs modal controls
+      const backlogsModal = document.getElementById('backlogsModal');
+      const openBacklogsModal = () => {
+        renderBacklogOptions();
+        backlogsModal.classList.remove('hidden');
+      };
+      document.getElementById('openBacklogsBtn').addEventListener('click', openBacklogsModal);
+      document.getElementById('manageBacklogsInlineBtn').addEventListener('click', openBacklogsModal);
+      document.getElementById('closeBacklogsBtn').addEventListener('click', () => {
+        backlogsModal.classList.add('hidden');
+      });
+      document.getElementById('doneBacklogsBtn').addEventListener('click', () => {
+        backlogsModal.classList.add('hidden');
+      });
+      backlogsModal.addEventListener('click', (e) => {
+        if (e.target === backlogsModal) backlogsModal.classList.add('hidden');
+      });
+
+      // Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(state.theme);
+        saveState();
+      });
+
+      // Filter tabs
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      // Export JSON backup
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const payload = {
+          app: 'IIIT Bhopal Sem 2 Syllabus Tracker',
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          theme: state.theme,
+          backlogs: state.backlogs,
+          completed: state.completed,
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `iiitb-sem2-syllabus-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Progress exported as JSON');
+      });
+
+      // Import JSON backup
+      document.getElementById('importInput').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || typeof parsed.completed !== 'object') {
+              throw new Error('Invalid backup format');
+            }
+            state.completed = parsed.completed;
+            state.backlogs = Array.isArray(parsed.backlogs) ? parsed.backlogs : [];
+            if (parsed.theme === 'light' || parsed.theme === 'dark') {
+              state.theme = parsed.theme;
+              applyTheme(state.theme);
+            }
+            saveState();
+            render();
+            showToast('Progress imported successfully');
+          } catch (err) {
+            console.error(err);
+            showToast('Invalid JSON backup file');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // Reset progress modal controls
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+      });
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) resetModal.classList.add('hidden');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        state.completed = {};
+        state.backlogs = [];
+        saveState();
+        render();
+        resetModal.classList.add('hidden');
+        showToast('All progress has been reset');
+      });
+    }
+
+    // Initialize dashboard
+    loadState();
+    initEvents();
+    render();
+  </script>
+</body>
+</html>
